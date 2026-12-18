@@ -1,0 +1,22 @@
+{
+  "name": "growfi-web-3d_backend",
+  "version": "0.1.0",
+  "description": "API de la web 3D: contenido de los espacios y solicitudes de visita",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  }
+}

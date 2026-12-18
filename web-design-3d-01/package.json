@@ -1,0 +1,13 @@
+{
+  "name": "growfi-web-3d",
+  "private": true,
+  "packageManager": "pnpm@10.4.1",
+  "engines": { "node": ">=22", "pnpm": ">=10" },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:backend": "pnpm --filter growfi-web-3d_backend dev",
+    "dev:frontend": "pnpm --filter growfi-web-3d_frontend dev",
+    "build": "pnpm -r build"
+  },
+  "pnpm": { "onlyBuiltDependencies": ["esbuild"] }
+}
