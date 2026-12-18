@@ -167,6 +167,7 @@ onBeforeUnmount(() => {
         </nav>
         <div class="acciones">
           <a href="#contacto" class="pildora clara" @click.prevent="lenis?.scrollTo('#contacto')">{{ T.agendar }}</a>
+          <a href="/sala.html" class="pildora linea sala-real">{{ T.salaReal }}</a>
           <button class="pildora linea" @click="saltarRecorrido">{{ T.saltar }}</button>
           <SelectorIdioma />
         </div>
@@ -263,6 +264,9 @@ onBeforeUnmount(() => {
 .espacios button:hover, .espacios button.activo { color: var(--crema); }
 .espacios button.activo i { background: var(--oro); box-shadow: 0 0 10px var(--oro); transform: scale(1.6); }
 
+@media (max-width: 1380px) {
+  .acciones button.linea { display: none; }
+}
 @media (max-width: 1150px) {
   .acciones .linea { display: none; }
 }

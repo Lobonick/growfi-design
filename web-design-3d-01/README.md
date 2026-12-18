@@ -55,9 +55,11 @@ web-design-3d-01/
 │   ├── public/marca/   logos de Growfi Software
 │   └── src/
 │       ├── three/      escena 3D: casa.ts, shaders.ts, texturas.ts, recorrido.ts, Experiencia.ts
+│       ├── sala/       página "Sala con modelos reales" (sala.html): escena.ts, textos.ts
 │       ├── components/ interfaz (domótica, hotspots, selector de idioma, secciones)
 │       ├── idiomas/    diccionario de la interfaz (ES, EN, PT, ZH, JA)
 │       └── datos/      copia local de los textos de los espacios
+├── scripts/           descargar-modelos.mjs (vuelve a bajar los recursos de Poly Haven)
 ├── .claude/skills/     skills de Claude Code usadas en el proyecto (ver skills-lock.json)
 └── docs/               capturas
 ```
@@ -83,6 +85,20 @@ espacio en `backend/src/datos/espacios.ts` (con copia en `frontend/src/datos/esp
 | Marca | Logo Growfi sobre "Desplaza para explorar" y pie con logo y créditos de Growfi Software (`frontend/public/marca/`). |
 | Backend | `GET /api/espacios?idioma=es` (textos de cada espacio en 5 idiomas), `POST /api/contacto` (solicitud de visita, guardada en `backend/datos-locales/`). |
 | Rendimiento | Calidad adaptativa: si baja de unos 45 fps, reduce la resolución y después la oclusión ambiental. Unos 350 KB gzip en total. |
+
+## Sala con modelos reales (comparativa)
+
+En `http://localhost:5180/sala.html` (o con el botón **Sala con modelos reales** de la cabecera) hay una segunda
+página para comparar el realismo: una sala amueblada con **modelos escaneados de objetos reales** de
+[Poly Haven](https://polyhaven.com), iluminada con una foto HDRI de 360° de un jardín real.
+
+- Solo la carcasa (paredes, ventanal, alfombra) está hecha en código; sofá, sillas, mesas, estantería, plantas,
+  lámparas y espejo son archivos glTF. El suelo y las paredes usan texturas PBR de Poly Haven.
+- Todo tiene licencia **CC0** (dominio público): uso comercial libre. Igualmente se acreditan en la última parada.
+- Los recursos están en `frontend/public/modelos/polyhaven/` (unos 30 MB, versión 1k). Para bajar otra resolución:
+  `RES=2k pnpm modelos` (borra antes la carpeta). Para cambiar muebles, edita la lista `MUEBLES` en
+  `frontend/src/sala/escena.ts` y la de `scripts/descargar-modelos.mjs`.
+- Para producción conviene comprimir con Draco/Meshopt y texturas KTX2 (`gltf-transform optimize`).
 
 ## Viabilidad frente al video
 

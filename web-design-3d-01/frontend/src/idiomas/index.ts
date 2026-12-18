@@ -38,7 +38,7 @@ type Hs = Record<'cornisa' | 'chimenea' | 'tv' | 'pantalla' | 'altavoz' | 'techo
 
 export interface Textos {
   nav: [string, string, string, string]
-  agendar: string; saltar: string; cargando: string; sinWebGL: string
+  agendar: string; saltar: string; salaReal: string; cargando: string; sinWebGL: string
   siguiente: string; continuar: string; verServicios: string
   desplaza: string; flechas: string
   domotica: { titulo: string; escena: string; dia: string; atardecer: string; noche: string; luces: string; chimeneas: string; proyeccion: string; musica: string; nota: string }
@@ -54,7 +54,7 @@ export interface Textos {
 const DICC: Record<CodigoIdioma, Textos> = {
   es: {
     nav: ['Inicio', 'Servicios', 'Enfoque', 'Proyectos'],
-    agendar: 'Agendar visita', saltar: 'Saltar recorrido', cargando: 'Construyendo la casa en tiempo real', sinWebGL: 'Tu navegador no soporta WebGL',
+    agendar: 'Agendar visita', saltar: 'Saltar recorrido', salaReal: 'Sala con modelos reales', cargando: 'Construyendo la casa en tiempo real', sinWebGL: 'Tu navegador no soporta WebGL',
     siguiente: 'Siguiente espacio', continuar: 'Continuar', verServicios: 'Ver servicios',
     desplaza: 'Desplaza para explorar', flechas: 'o usa las flechas del teclado',
     domotica: { titulo: 'Control del hogar', escena: 'Escena', dia: 'Día', atardecer: 'Atardecer', noche: 'Noche', luces: 'Luces', chimeneas: 'Chimeneas', proyeccion: 'Proyección', musica: 'Música', nota: 'Todo ocurre en tiempo real sobre la escena 3D.' },
@@ -83,7 +83,7 @@ const DICC: Record<CodigoIdioma, Textos> = {
   },
   en: {
     nav: ['Home', 'Services', 'Approach', 'Projects'],
-    agendar: 'Book a visit', saltar: 'Skip tour', cargando: 'Building the house in real time', sinWebGL: 'Your browser does not support WebGL',
+    agendar: 'Book a visit', salaReal: 'Real-model room', saltar: 'Skip tour', cargando: 'Building the house in real time', sinWebGL: 'Your browser does not support WebGL',
     siguiente: 'Next space', continuar: 'Continue', verServicios: 'See services',
     desplaza: 'Scroll to explore', flechas: 'or use the arrow keys',
     domotica: { titulo: 'Home control', escena: 'Scene', dia: 'Day', atardecer: 'Sunset', noche: 'Night', luces: 'Lights', chimeneas: 'Fireplaces', proyeccion: 'Projection', musica: 'Music', nota: 'Everything happens live in the 3D scene.' },
@@ -112,7 +112,7 @@ const DICC: Record<CodigoIdioma, Textos> = {
   },
   pt: {
     nav: ['Início', 'Serviços', 'Abordagem', 'Projetos'],
-    agendar: 'Agendar visita', saltar: 'Pular tour', cargando: 'Construindo a casa em tempo real', sinWebGL: 'Seu navegador não suporta WebGL',
+    agendar: 'Agendar visita', saltar: 'Pular tour', salaReal: 'Sala com modelos reais', cargando: 'Construindo a casa em tempo real', sinWebGL: 'Seu navegador não suporta WebGL',
     siguiente: 'Próximo espaço', continuar: 'Continuar', verServicios: 'Ver serviços',
     desplaza: 'Role para explorar', flechas: 'ou use as setas do teclado',
     domotica: { titulo: 'Controle da casa', escena: 'Cena', dia: 'Dia', atardecer: 'Pôr do sol', noche: 'Noite', luces: 'Luzes', chimeneas: 'Lareiras', proyeccion: 'Projeção', musica: 'Música', nota: 'Tudo acontece ao vivo na cena 3D.' },
@@ -141,7 +141,7 @@ const DICC: Record<CodigoIdioma, Textos> = {
   },
   zh: {
     nav: ['首页', '服务', '理念', '项目'],
-    agendar: '预约参观', saltar: '跳过导览', cargando: '正在实时构建房屋', sinWebGL: '你的浏览器不支持 WebGL',
+    agendar: '预约参观', salaReal: '真实模型客厅', saltar: '跳过导览', cargando: '正在实时构建房屋', sinWebGL: '你的浏览器不支持 WebGL',
     siguiente: '下一个空间', continuar: '继续', verServicios: '查看服务',
     desplaza: '滚动以探索', flechas: '或使用键盘方向键',
     domotica: { titulo: '家居控制', escena: '场景', dia: '白天', atardecer: '黄昏', noche: '夜晚', luces: '灯光', chimeneas: '壁炉', proyeccion: '投影', musica: '音乐', nota: '一切都在 3D 场景中实时发生。' },
@@ -170,7 +170,7 @@ const DICC: Record<CodigoIdioma, Textos> = {
   },
   ja: {
     nav: ['ホーム', 'サービス', 'アプローチ', 'プロジェクト'],
-    agendar: '見学を予約', saltar: 'ツアーをスキップ', cargando: '家をリアルタイムで構築中', sinWebGL: 'お使いのブラウザは WebGL に対応していません',
+    agendar: '見学を予約', salaReal: '実物モデルのリビング', saltar: 'ツアーをスキップ', cargando: '家をリアルタイムで構築中', sinWebGL: 'お使いのブラウザは WebGL に対応していません',
     siguiente: '次の空間', continuar: '続ける', verServicios: 'サービスを見る',
     desplaza: 'スクロールして探索', flechas: 'または矢印キーで操作',
     domotica: { titulo: 'ホームコントロール', escena: 'シーン', dia: '昼', atardecer: '夕暮れ', noche: '夜', luces: '照明', chimeneas: '暖炉', proyeccion: 'プロジェクター', musica: '音楽', nota: 'すべて 3D シーン上でリアルタイムに動きます。' },

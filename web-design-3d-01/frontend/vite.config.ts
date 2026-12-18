@@ -16,5 +16,12 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1200,
+    // Dos páginas: el recorrido (index) y la sala con modelos reales (sala)
+    rollupOptions: {
+      input: {
+        index: fileURLToPath(new URL('./index.html', import.meta.url)),
+        sala: fileURLToPath(new URL('./sala.html', import.meta.url)),
+      },
+    },
   },
 })

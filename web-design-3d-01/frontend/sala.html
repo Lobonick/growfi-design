@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Growfi Living · Sala con modelos reales</title>
+    <meta name="description" content="Sala amueblada con modelos 3D escaneados de Poly Haven (CC0) para comparar realismo." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="lienzo" aria-hidden="true"></canvas>
+    <div class="cargador" id="cargador">
+      <img src="/marca/growfi-software-sin-descriptor-negativo.svg" alt="Growfi Software" height="26" />
+      <div class="barra-carga"><i id="carga"></i></div>
+      <small class="etiqueta" id="txt-cargando"></small>
+    </div>
+    <header class="cabecera">
+      <a class="pildora linea" href="/" id="volver"></a>
+      <span class="pildora sello" id="sello"></span>
+    </header>
+    <main id="paradas"></main>
+    <p class="pista etiqueta" id="pista"></p>
+    <script type="module" src="/src/sala/main.ts"></script>
+  </body>
+</html>

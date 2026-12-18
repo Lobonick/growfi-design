@@ -1,0 +1,31 @@
+#lienzo { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+
+.cargador { position: fixed; inset: 0; z-index: 50; background: var(--fondo); display: grid; place-content: center; justify-items: center; gap: 1.4rem; transition: opacity 0.9s, visibility 0.9s; }
+.cargador.fuera { opacity: 0; visibility: hidden; }
+.barra-carga { width: 220px; height: 2px; background: var(--borde); overflow: hidden; }
+.barra-carga i { display: block; height: 100%; width: 0; background: var(--oro); transition: width 0.3s; }
+
+.cabecera { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 1.6rem; pointer-events: none; }
+.cabecera > * { pointer-events: auto; background: rgba(13, 11, 9, 0.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.sello { border: 1px solid rgba(217, 163, 91, 0.45); color: var(--oro); }
+
+#paradas { position: relative; z-index: 5; }
+.parada { height: 130vh; position: relative; }
+.parada:last-child { height: 100vh; }
+.ficha { position: fixed; left: 3.2vw; top: 50%; translate: 0 -50%; width: min(400px, 88vw); border-radius: 22px; padding: 1.8rem; opacity: 0; will-change: transform, opacity; }
+.ficha.derecha { left: auto; right: 3.2vw; }
+.ficha h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 2.6vw, 2.4rem); line-height: 1.05; margin: 0.9rem 0 1rem; letter-spacing: -0.015em; }
+.ficha h1 em { display: block; font-weight: 300; }
+.ficha .texto { font-size: 0.9rem; line-height: 1.6; color: var(--crema-2); }
+.ficha h2 { margin: 1.3rem 0 0.6rem; }
+.creditos { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1rem; font-size: 0.74rem; }
+.creditos a, .licencia a { color: var(--crema-2); border-bottom: 1px solid var(--borde); }
+.creditos a:hover, .licencia a:hover { color: var(--crema); }
+.licencia { margin-top: 0.9rem; font-size: 0.7rem; color: var(--tenue); }
+
+.pista { position: fixed; bottom: 1.6rem; left: 50%; translate: -50% 0; z-index: 6; }
+
+@media (max-width: 700px) {
+  .ficha, .ficha.derecha { left: 50%; right: auto; top: auto; bottom: 1rem; translate: -50% 0; padding: 1.3rem; }
+  .sello { display: none; }
+}
